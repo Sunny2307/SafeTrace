@@ -26,14 +26,19 @@ const AdminDashboard = () => {
     const fetchUsers = async () => {
       try {
         const token = localStorage.getItem('token');
+        console.log('Token:', token); // Debug token
+        
         const response = await axios.get('http://localhost:5000/api/admin/users', {
           headers: {
             'Authorization': `Bearer ${token}`
           }
         });
+        
+        console.log('API Response:', response.data); // Debug response
         setUsers(response.data.users);
       } catch (error) {
         console.error('Error fetching users:', error);
+        console.error('Error details:', error.response?.data); // Debug error details
       } finally {
         setLoading(false);
       }
@@ -184,7 +189,13 @@ const AdminDashboard = () => {
                    </div>
                    <div className="ml-4">
                      <p className="text-sm font-medium text-purple-600">Total Chats</p>
-                     <p className="text-2xl font-bold text-purple-900">{users.reduce((sum, u) => sum + (u.totalChats || 0), 0)}</p>
+                     <p className="text-2xl font-bold text-purple-900">
+                       {(() => {
+                         const total = users.reduce((sum, u) => sum + (u.totalChats || 0), 0);
+                         console.log('Total Chats Calculation:', { users, total }); // Debug calculation
+                         return total;
+                       })()}
+                     </p>
                    </div>
                  </div>
                </div>
@@ -197,7 +208,13 @@ const AdminDashboard = () => {
                    </div>
                    <div className="ml-4">
                      <p className="text-sm font-medium text-orange-600">Total Messages</p>
-                     <p className="text-2xl font-bold text-orange-900">{users.reduce((sum, u) => sum + (u.totalMessages || 0), 0)}</p>
+                     <p className="text-2xl font-bold text-orange-900">
+                       {(() => {
+                         const total = users.reduce((sum, u) => sum + (u.totalMessages || 0), 0);
+                         console.log('Total Messages Calculation:', { users, total }); // Debug calculation
+                         return total;
+                       })()}
+                     </p>
                    </div>
                  </div>
                </div>
