@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar for a more refined look */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #1e293b; /* bg-slate-800 */
+}
+::-webkit-scrollbar-thumb {
+    background: #475569; /* bg-slate-600 */
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b; /* bg-slate-500 */
+}
+
+/* Applying the Inter font family */
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom class to ensure chat area scrolls independently */
+.chat-area {
+     height: calc(100vh - 150px); /* Adjust based on header/footer height */
+}
