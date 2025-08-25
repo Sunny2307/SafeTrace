@@ -7,14 +7,22 @@
     "start": "node index.js",
     "dev": "nodemon index.js",
     "setup": "node setup.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "setup-gemini": "node setup-gemini.js",
+    "start-all": "node start-services.js",
+    "ml-api": "python ml-api.py",
+    "test": "node test-integration.js",
+    "test-gemini": "node test-gemini.js",
+    "test-pro": "node test-simple-gemini.js",
+    "test-fallback": "node test-fallback.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@google/generative-ai": "^0.24.1",
     "@prisma/client": "^5.7.1",
+    "axios": "^1.6.2",
     "bcrypt": "^5.1.1",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",

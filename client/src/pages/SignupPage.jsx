@@ -28,27 +28,46 @@ const SignupPage = () => {
     // Validation
     if (!formData.name || !formData.email || !formData.password) {
       setError('All fields are required');
+      if (window.showToast) {
+        window.showToast('All fields are required', 'error', 4000, 'top-right');
+      }
       return;
     }
 
     if (formData.password.length < 6) {
       setError('Password must be at least 6 characters');
+      if (window.showToast) {
+        window.showToast('Password must be at least 6 characters', 'error', 4000, 'top-right');
+      }
       return;
     }
 
     if (formData.password !== formData.confirmPassword) {
       setError('Passwords do not match');
+      if (window.showToast) {
+        window.showToast('Passwords do not match', 'error', 4000, 'top-right');
+      }
       return;
     }
 
     setLoading(true);
     try {
       await signup(formData.name, formData.email, formData.password);
+      
+      // Show success toast
+      if (window.showToast) {
+        window.showToast('Account created successfully! Please verify your email.', 'success', 4000, 'top-right');
+      }
+      
       navigate('/verify-otp', { 
         state: { email: formData.email } 
       });
     } catch (error) {
-      setError(error.error || 'Signup failed');
+      const errorMessage = error.error || 'Signup failed';
+      setError(errorMessage);
+      if (window.showToast) {
+        window.showToast(errorMessage, 'error', 5000, 'top-right');
+      }
     } finally {
       setLoading(false);
     }

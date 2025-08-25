@@ -3,6 +3,7 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
 
 # Environment variables
 .env
@@ -10,6 +11,7 @@ yarn-error.log*
 .env.development.local
 .env.test.local
 .env.production.local
+.env.example
 
 # Logs
 logs
@@ -18,6 +20,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
+pnpm-debug.log*
 
 # Runtime data
 pids
@@ -56,10 +59,16 @@ jspm_packages/
 build/
 dist/
 out/
+.next/
+.nuxt/
+.vuepress/dist
 
 # Cache directories
 .cache/
 .parcel-cache/
+.next/
+.nuxt/
+.vuepress/dist
 
 # IDE files
 .vscode/
@@ -67,6 +76,142 @@ out/
 *.swp
 *.swo
 *~
+.project
+.classpath
+.settings/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Temporary folders
+tmp/
+temp/
+.tmp/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+
+# Uploads directory
+uploads/
+public/uploads/
+
+# PM2
+.pm2/
+
+# Test coverage
+coverage/
+.nyc_output/
+coverage.lcov
+
+# Prisma (keep migrations but ignore generated files)
+prisma/migrations/
+!prisma/migrations/.gitkeep
+# Ignore Prisma generated client (will be regenerated)
+prisma/generated/
+
+# Package manager files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Local development files
+*.local
+
+# React specific
+# See https://facebook.github.io/create-react-app/docs/deployment for more information.
+/client/build
+/client/dist
+
+# Production builds
+/client/build/
+/server/dist/
+
+# ML Model files (if any)
+*.pkl
+*.joblib
+*.h5
+*.model
+models/
+ml_models/
+
+# API Keys and sensitive data
+config.json
+secrets.json
+*.key
+*.pem
+*.crt
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Compressed files
+*.zip
+*.tar.gz
+*.rar
+
+# Local configuration files
+config.local.js
+config.local.json
+
+# Storybook build outputs
+storybook-static
+
+# Temporary files
+*.tmp
+*.temp
+
+# Local database
+*.db-journal
+
+# SSL certificates
+*.crt
+*.key
+*.pem
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Backup and swap files
+*~
+*.swp
+*.swo
+*#
+
+# Local development
+.local
+local/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
 # OS generated files
 .DS_Store
@@ -77,33 +222,39 @@ out/
 ehthumbs.db
 Thumbs.db
 
-# Temporary folders
-tmp/
-temp/
+# SafeTrace specific
+# Ignore any local configuration files
+config/local.js
+config/local.json
 
-# Database files
+# Ignore any temporary files created during development
+temp/
+tmp/
+
+# Ignore any backup files
+*.backup
+*.bak
+
+# Ignore any local database files
 *.db
 *.sqlite
 *.sqlite3
 
-# Uploads directory
+# Ignore any uploaded files
 uploads/
+public/uploads/
 
-# PM2
-.pm2/
+# Ignore any ML model files
+models/
+*.pkl
+*.joblib
+*.h5
 
-# Test coverage
-coverage/
-.nyc_output/
-
-# Prisma (keep migrations but ignore generated files)
-prisma/migrations/
-!prisma/migrations/.gitkeep
-
-# Package manager files
-package-lock.json
-yarn.lock
-pnpm-lock.yaml
-
-# Local development files
-*.local
+# Ignore any API keys or sensitive configuration
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+secrets.json
+config.json

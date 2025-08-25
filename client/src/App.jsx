@@ -5,6 +5,7 @@ import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import VerifyOtpPage from './pages/VerifyOtpPage';
 import AdminDashboard from './pages/AdminDashboard';
+import ToastContainer from './components/ToastContainer';
 
 function AppContent() {
   const { loading } = useAuth();
@@ -34,9 +35,10 @@ function AppContent() {
 function App() {
   return (
     <AuthProvider>
-      <Router>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <div className="App">
           <AppContent />
+          <ToastContainer />
         </div>
       </Router>
     </AuthProvider>
