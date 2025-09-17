@@ -24,15 +24,28 @@ const VerifyOtpPage = () => {
 
     if (!otp || otp.length !== 6) {
       setError('Please enter a valid 6-digit OTP');
+      if (window.showToast) {
+        window.showToast('Please enter a valid 6-digit OTP', 'error', 4000, 'top-right');
+      }
       return;
     }
 
     setLoading(true);
     try {
       await verifyOTP(email, otp);
+      
+      // Show success toast
+      if (window.showToast) {
+        window.showToast('Email verified successfully! Welcome to SafeTrace.', 'success', 4000, 'top-right');
+      }
+      
       navigate('/');
     } catch (error) {
-      setError(error.error || 'OTP verification failed');
+      const errorMessage = error.error || 'OTP verification failed';
+      setError(errorMessage);
+      if (window.showToast) {
+        window.showToast(errorMessage, 'error', 5000, 'top-right');
+      }
     } finally {
       setLoading(false);
     }

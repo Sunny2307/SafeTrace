@@ -1,0 +1,11 @@
+{
+  "total_samples": 19973,
+  "train_samples": 13980,
+  "val_samples": 1998,
+  "test_samples": 3995,
+  "class_distribution": {
+    "low_risk": 11946,
+    "medium_risk": 1678,
+    "high_risk": 356
+  }
+}

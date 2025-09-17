@@ -25,12 +25,20 @@ const LoginPage = () => {
 
     if (!formData.email || !formData.password) {
       setError('Email and password are required');
+      if (window.showToast) {
+        window.showToast('Email and password are required', 'error', 4000, 'top-right');
+      }
       return;
     }
 
     setLoading(true);
     try {
       const response = await login(formData.email, formData.password);
+      
+      // Show success toast
+      if (window.showToast) {
+        window.showToast('Login successful! Welcome back.', 'success', 3000, 'top-right');
+      }
       
       // Add a small delay to ensure state is updated
       setTimeout(() => {
@@ -42,7 +50,11 @@ const LoginPage = () => {
         }
       }, 100);
     } catch (error) {
-      setError(error.error || 'Login failed');
+      const errorMessage = error.error || 'Login failed';
+      setError(errorMessage);
+      if (window.showToast) {
+        window.showToast(errorMessage, 'error', 5000, 'top-right');
+      }
     } finally {
       setLoading(false);
     }

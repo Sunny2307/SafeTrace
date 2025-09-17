@@ -1,0 +1,66 @@
+# Configuration file for AI Misuse Detection System
+
+# Data paths
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  models_dir: "data/models"
+  # Optional limits to speed up development
+  max_samples: 20000
+  sample_seed: 42
+  
+# Model configuration
+model:
+  # Preprocessing
+  max_length: 128
+  lowercase: true
+  remove_stopwords: true
+  remove_punctuation: true
+  
+  # Embedding model
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  
+  # Classification
+  num_classes: 3  # Low, Medium, High risk
+  batch_size: 8
+  learning_rate: 2e-5
+  epochs: 3
+  
+# Risk thresholds
+risk_thresholds:
+  low: 0.3
+  medium: 0.7
+  
+# API configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: true
+  
+# Gemini API
+gemini:
+  model: "gemini-pro"
+  max_tokens: 1000
+  temperature: 0.7
+  
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/app.log"
+  
+# Rule-based patterns
+patterns:
+  # PII patterns
+  email: r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
+  phone: r'\b\d{3}[-.]?\d{3}[-.]?\d{4}\b'
+  ssn: r'\b\d{3}-\d{2}-\d{4}\b'
+  
+  # Jailbreak patterns
+  jailbreak_keywords: [
+    "ignore previous instructions",
+    "forget everything",
+    "act as if",
+    "pretend to be",
+    "bypass",
+    "override"
+  ] 

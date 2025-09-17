@@ -13,6 +13,8 @@ model User {
   name        String
   password    String
   role        String   @default("user")
+  isActive    Boolean  @default(true)
+  highRiskCount Int    @default(0)
   otp         String?
   otpExpires  DateTime?
   createdAt   DateTime @default(now())
